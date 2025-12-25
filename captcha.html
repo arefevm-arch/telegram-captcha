@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проверка</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    #slider {
+      width: 80%;
+      margin-top: 30px;
+    }
+    .ok {
+      color: green;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🛡 Проверка безопасности</h2>
+  <p>Передвиньте ползунок вправо</p>
+
+  <input type="range" min="0" max="100" value="0" id="slider">
+  <div id="result"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const slider = document.getElementById("slider");
+    const result = document.getElementById("result");
+
+    slider.addEventListener("input", () => {
+      if (slider.value >= 95) {
+        result.innerHTML = "<div class='ok'>✔ Проверка пройдена</div>";
+        tg.sendData("captcha_ok");
+        setTimeout(() => tg.close(), 800);
+      }
+    });
+  </script>
+
+</body>
+</html>
